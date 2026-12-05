@@ -1,45 +1,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
 import { STATUS_CODES } from 'node:http';
 
-import { create_app } from '../src/app.js';
+import { start_test_server } from '../test-support/http.js';
+import { issue_token } from '../src/services/tokens.js';
 
 /**
- * Starts an isolated application on an available local port.
+ * Creates an authenticated test identity.
  */
-async function start_test_server(t, app)
+function test_headers(db, jwt_secret)
 {
-    const server = app.listen(0, '127.0.0.1');
+    const user = db.prepare(`
+        INSERT INTO users (username, password_hash)
+        VALUES (?, ?)
+        RETURNING id
+    `).get('testuser', 'test-password-hash');
 
-    t.after(() => new Promise((resolve, reject) =>
-    {
-        server.close(error =>
-        {
-            if (error)
-            {
-                reject(error);
-            }
-            else
-            {
-                resolve();
-            }
-        });
-    }));
-
-    await once(server, 'listening');
-
-    const { port } = server.address();
-
-    return `http://127.0.0.1:${port}`;
+    return {
+        Authorization: `Bearer ${issue_token(user.id, jwt_secret)}`
+    };
 }
 
 test('Unknown routes return a standardized JSON error', async t =>
 {
-    const app = create_app();
-    const url = await start_test_server(t, app);
+    const { url, db, jwt_secret } = await start_test_server(t);
 
-    const response = await fetch(`${url}/nonexistent`);
+    const response = await fetch(`${url}/nonexistent`, {
+        headers: test_headers(db, jwt_secret)
+    });
 
     assert.equal(response.status, 404);
 
@@ -55,15 +43,20 @@ test('Unknown routes return a standardized JSON error', async t =>
 
 test('Validation errors return a user-facing message', async t =>
 {
-    const app = create_app();
+    const { url, db, jwt_secret } = await start_test_server(
+        t,
+        app =>
+        {
+            app.use(ctx =>
+            {
+                ctx.throw(400, 'Invalid input.');
+            });
+        }
+    );
 
-    app.use(ctx =>
-    {
-        ctx.throw(400, 'Invalid input.');
+    const response = await fetch(url, {
+        headers: test_headers(db, jwt_secret)
     });
-
-    const url = await start_test_server(t, app);
-    const response = await fetch(url);
 
     assert.equal(response.status, 400);
 
