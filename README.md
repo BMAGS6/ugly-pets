@@ -27,3 +27,52 @@ This project is currently under development.
 
 Build and execution instructions will be added as the
 individual components are implemented.
+
+## Backend Development
+
+### Prerequisites
+
+- Node.js 24 or newer
+- npm
+
+### Installation
+
+From the repository root:
+
+    cd server
+    npm install
+
+### Running the Server
+
+    npm start
+
+The server listens on http://127.0.0.1:3000 by default.
+The HOST and PORT environment variables can override
+the listening address and port.
+
+To invoke the server directly:
+
+    node src/server.js
+
+### Development Mode
+
+    npm run dev
+
+### Running Tests
+
+    npm test
+
+### Database
+
+SQLite is initialized automatically when the server starts.
+
+Persistent data is stored in server/data/ugly-pets.sqlite.
+The schema is defined in server/src/db/schema.sql.
+
+Automated tests use isolated databases and do not modify
+the application's persistent database.
+
+## Requirements
+
+See [Requirements Tracking](docs/requirements.md) for
+implementation progress and acceptance criteria.
