@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_pet">Add Pet</string>
+    <string name="add_pet_title">Add a pet</string>
+    <string name="add_pet_subtitle">Show the world your ugly little friend.</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="change_photo">Change photo</string>
+    <string name="photo_requirements">JPEG or PNG · Maximum 5 MB</string>
+    <string name="pet_name_hint">Pet name</string>
+    <string name="upload_pet">Upload pet</string>
+    <string name="cancel_upload">Cancel</string>
+    <string name="invalid_pet_name">Enter a pet name containing 1 to 40 characters.</string>
+    <string name="photo_required">Choose a photograph first.</string>
+    <string name="photo_too_large">Photo must not exceed 5 MB.</string>
+    <string name="invalid_photo_type">Choose a valid JPEG or PNG photograph.</string>
+    <string name="photo_read_error">Unable to read the selected photograph.</string>
+    <string name="photo_dimensions_error">The photograph has unsupported dimensions.</string>
+    <string name="upload_success">Your pet has been uploaded!</string>
+    <string name="photo_selected">Selected photo: %1$.2f MiB</string>
+</resources>
