@@ -33,6 +33,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.volley)
+    implementation(libs.picasso)
+    implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
