@@ -16,6 +16,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.UglyPets">
         <activity
+            android:name=".LeaderboardActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".AddPetActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

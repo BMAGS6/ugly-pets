@@ -106,6 +106,13 @@ class FeedActivity : AppCompatActivity() {
                 )
             }
 
+        findViewById<MaterialButton>(R.id.leaderboardButton)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, LeaderboardActivity::class.java)
+                )
+            }
+
         findViewById<MaterialButton>(R.id.signOutButton)
             .setOnClickListener {
                 openLogin()
