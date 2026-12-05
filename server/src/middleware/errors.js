@@ -9,11 +9,17 @@ export async function error_handler(ctx, next)
     {
         await next();
 
-        if (ctx.status >= 400 &&
+        const status = ctx.status;
+
+        if (status >= 400 &&
             typeof ctx.body?.error !== 'string')
         {
+            // Explicitly preserve the status before assigning a body.
+            // Otherwise, Koa may automatically change it to HTTP 200.
+            ctx.status = status;
+
             ctx.body = {
-                error: STATUS_CODES[ctx.status] ?? 'Request failed.'
+                error: STATUS_CODES[status] ?? 'Request failed.'
             };
         }
     }
