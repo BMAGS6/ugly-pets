@@ -231,14 +231,15 @@ test('Authentication rejects missing invalid and expired tokens', async t =>
         );
     }
 
-    // Authentication succeeds, but the route is not implemented yet.
+    // Authentication succeeds and the feed is returned.
     const valid = await fetch(`${url}/api/pets`, {
         headers: {
             Authorization: `Bearer ${account.token}`
         }
     });
 
-    assert.equal(valid.status, 404);
+    assert.equal(valid.status, 200);
+    assert.deepEqual(await valid.json(), { items: [] });
 });
 
 test('Photo retrieval does not require authentication', async t =>
@@ -249,7 +250,6 @@ test('Photo retrieval does not require authentication', async t =>
         `${url}/uploads/nonexistent.jpg`
     );
 
-    // The upload-serving endpoint is not implemented yet.
-    // Authentication must nevertheless allow the request.
+    // A missing photograph returns 404 without authentication.
     assert.equal(response.status, 404);
 });

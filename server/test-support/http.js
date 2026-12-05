@@ -1,5 +1,8 @@
 import { once } from 'node:events';
 import { randomBytes } from 'node:crypto';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { create_app } from '../src/app.js';
 import { open_database } from '../src/db/database.js';
@@ -12,9 +15,14 @@ export async function start_test_server(t, configure = () => {})
     const db = open_database(':memory:');
     const jwt_secret = randomBytes(32).toString('hex');
 
+    const uploads_dir = mkdtempSync(
+        join(tmpdir(), 'ugly-pets-uploads-')
+    );
+
     const app = create_app({
         db,
-        jwt_secret
+        jwt_secret,
+        uploads_dir
     });
 
     configure(app);
@@ -43,6 +51,11 @@ export async function start_test_server(t, configure = () => {})
         finally
         {
             db.close();
+
+            rmSync(uploads_dir, {
+                recursive: true,
+                force: true
+            });
         }
     });
 
@@ -54,6 +67,7 @@ export async function start_test_server(t, configure = () => {})
         app,
         db,
         jwt_secret,
+        uploads_dir,
         url: `http://127.0.0.1:${port}`
     };
 }

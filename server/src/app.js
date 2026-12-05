@@ -1,14 +1,25 @@
 import Koa from 'koa';
 import Router from '@koa/router';
+import { fileURLToPath } from 'node:url';
 
 import { error_handler } from './middleware/errors.js';
 import { authentication } from './middleware/auth.js';
+
 import { register_auth_routes } from './routes/auth.js';
+import { register_pet_routes } from './routes/pets.js';
+
+const default_uploads_dir = fileURLToPath(
+    new URL('../uploads/', import.meta.url)
+);
 
 /**
  * Constructs the application independently of the HTTP listener.
  */
-export function create_app({ db, jwt_secret })
+export function create_app({
+    db,
+    jwt_secret,
+    uploads_dir = default_uploads_dir
+})
 {
     if (!db ||
         typeof jwt_secret !== 'string' ||
@@ -23,6 +34,7 @@ export function create_app({ db, jwt_secret })
     app.context.db = db;
 
     register_auth_routes(router, jwt_secret);
+    register_pet_routes(router, uploads_dir);
 
     app.use(error_handler);
     app.use(authentication(jwt_secret));
