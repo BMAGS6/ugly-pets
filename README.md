@@ -99,3 +99,33 @@ secret to the repository.
 
 Local HTTP is intended for development only. A production
 deployment must use HTTPS.
+
+## Pet Photos
+
+Authenticated users can create pets by sending a
+multipart/form-data request to POST /api/pets.
+
+The request must contain two fields:
+
+- name: A pet name containing 1 to 40 characters.
+- photo: A valid JPEG or PNG image.
+
+Photos are limited to 5 MiB (5,242,880 bytes) and
+64 million decoded image pixels.
+
+Uploaded images are inspected and decoded before storage.
+The server generates unique filenames independently of
+the original filenames supplied by clients.
+
+Original image bytes are stored in server/uploads/.
+SQLite stores only the relative filename and associated
+pet metadata.
+
+Photographs referenced by pet records are publicly
+accessible through GET /uploads/:filename.
+
+The database and uploads directory must both be preserved
+when backing up or migrating the application.
+
+Automated tests use temporary upload directories and
+programmatically generated image fixtures.
