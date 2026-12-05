@@ -1,0 +1,21 @@
+{
+  "name": "ugly-pets-server",
+  "version": "0.1.0",
+  "description": "REST API for the Ugly Pets application",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@koa/router": "^15.7.1",
+    "koa": "^3.3.0"
+  }
+}
