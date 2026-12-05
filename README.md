@@ -76,3 +76,26 @@ the application's persistent database.
 
 See [Requirements Tracking](docs/requirements.md) for
 implementation progress and acceptance criteria.
+
+## Authentication
+
+Passwords are hashed using Argon2id.
+
+The API issues signed JSON Web Tokens (JWTs) with a
+seven-day expiration period.
+
+A cryptographically random signing secret is automatically
+generated and persisted in server/data/jwt-secret.
+
+The JWT_SECRET environment variable may be used to configure
+an alternative high-entropy secret of at least 32 bytes.
+
+Registration and sign-in are public endpoints. All other
+implemented API functionality requires a valid bearer token,
+except photo retrieval.
+
+Never commit the database, uploaded photographs, or signing
+secret to the repository.
+
+Local HTTP is intended for development only. A production
+deployment must use HTTPS.
