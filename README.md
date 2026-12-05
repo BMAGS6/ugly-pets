@@ -1,5 +1,7 @@
 # Ugly Pets
 
+[![Backend CI](https://github.com/BMAGS6/ugly-pets/actions/workflows/backend.yml/badge.svg)](https://github.com/BMAGS6/ugly-pets/actions/workflows/backend.yml)
+
 A full-stack pet photo sharing and voting application developed
 for the Survey of Programming Languages course at Johnson &
 Wales University.
