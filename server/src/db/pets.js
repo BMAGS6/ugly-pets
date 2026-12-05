@@ -79,3 +79,48 @@ export function insert_pet(db, owner_id, name, image_path)
 
     return row.id;
 }
+
+/**
+ * Records a vote for a pet.
+ *
+ * Repeated votes by the same user have no effect.
+ * The database enforces uniqueness of the user/pet pair.
+ *
+ * Returns the updated pet, or null if it does not exist.
+ */
+export function vote_for_pet(db, user_id, pet_id)
+{
+    if (!get_pet(db, pet_id))
+    {
+        return null;
+    }
+
+    db.prepare(`
+        INSERT INTO votes (user_id, pet_id)
+        VALUES (?, ?)
+        ON CONFLICT(user_id, pet_id) DO NOTHING
+    `).run(user_id, pet_id);
+
+    return get_pet(db, pet_id);
+}
+
+/**
+ * Retrieves the ten highest-voted pets.
+ *
+ * Ties are resolved by upload time, with earlier uploads
+ * ranking higher. The ID provides deterministic ordering
+ * when two pets have identical timestamps.
+ */
+export function list_leaderboard(db)
+{
+    const rows = db.prepare(`
+        ${pet_query}
+        ORDER BY
+            vote_count DESC,
+            p.created_at ASC,
+            p.id ASC
+        LIMIT 10
+    `).all();
+
+    return rows.map(serialize_pet);
+}

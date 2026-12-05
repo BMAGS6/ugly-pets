@@ -7,6 +7,7 @@ import { authentication } from './middleware/auth.js';
 
 import { register_auth_routes } from './routes/auth.js';
 import { register_pet_routes } from './routes/pets.js';
+import { register_voting_routes } from './routes/voting.js';
 
 const default_uploads_dir = fileURLToPath(
     new URL('../uploads/', import.meta.url)
@@ -35,6 +36,7 @@ export function create_app({
 
     register_auth_routes(router, jwt_secret);
     register_pet_routes(router, uploads_dir);
+    register_voting_routes(router);
 
     app.use(error_handler);
     app.use(authentication(jwt_secret));
