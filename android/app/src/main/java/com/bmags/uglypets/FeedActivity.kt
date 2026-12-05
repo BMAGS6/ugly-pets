@@ -99,6 +99,13 @@ class FeedActivity : AppCompatActivity() {
             }
         }
 
+        findViewById<MaterialButton>(R.id.addPetButton)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, AddPetActivity::class.java)
+                )
+            }
+
         findViewById<MaterialButton>(R.id.signOutButton)
             .setOnClickListener {
                 openLogin()
