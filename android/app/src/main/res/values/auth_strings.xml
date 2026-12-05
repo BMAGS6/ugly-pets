@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_subtitle">Every pet deserves a little ugly love.</string>
+    <string name="username_hint">Username</string>
+    <string name="password_hint">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register">Register</string>
+    <string name="sign_out">Sign out</string>
+    <string name="welcome_user">Welcome, %1$s!</string>
+    <string name="feed_placeholder">You are signed in. The pet feed will appear here.</string>
+    <string name="credentials_required">Enter your username and password.</string>
+    <string name="invalid_server_response">The server returned an invalid authentication response.</string>
+    <string name="local_network_required">Local network permission is required to connect to the development server.</string>
+</resources>
