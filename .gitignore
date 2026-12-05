@@ -1,0 +1,44 @@
+# Node.js
+node_modules/
+npm-debug.log*
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Server runtime data
+/server/data/
+/server/uploads/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Android and Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Native build artifacts
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*.tmp
+*~
