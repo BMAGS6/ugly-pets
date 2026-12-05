@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_feed">Refresh</string>
+    <string name="empty_feed">No pets have been uploaded yet.</string>
+    <string name="pet_photo">Pet photograph</string>
+    <string name="pet_photo_description">Photograph of %1$s</string>
+    <string name="pet_owner">Uploaded by %1$s</string>
+    <string name="pet_vote_count">Ugly votes: %1$d</string>
+    <string name="ugly_vote">Ugly Vote</string>
+    <string name="invalid_feed_response">The server returned invalid pet information.</string>
+    <string name="session_expired">Your session is no longer valid. Please sign in again.</string>
+</resources>
