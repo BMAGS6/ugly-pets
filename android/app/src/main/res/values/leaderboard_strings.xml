@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="leaderboard_subtitle">The top 10 ugliest pets</string>
+    <string name="back_to_feed">Back to feed</string>
+    <string name="empty_leaderboard">No pets have been ranked yet.</string>
+    <string name="leaderboard_rank">#%1$d</string>
+    <string name="invalid_leaderboard_response">The server returned invalid leaderboard information.</string>
+</resources>
