@@ -143,6 +143,42 @@ class ApiClient(context: Context) {
         )
     }
 
+    /**
+     * Uploads a pet photograph using multipart/form-data.
+     */
+    fun uploadPet(
+        name: String,
+        photo: ByteArray,
+        mimeType: String,
+        token: String,
+        tag: Any,
+        onSuccess: (JSONObject) -> Unit,
+        onError: (ApiError) -> Unit
+    ) {
+        val request = MultipartRequest(
+            url = ApiConfig.url("/api/pets"),
+            token = token,
+            name = name,
+            photo = photo,
+            mimeType = mimeType,
+            onSuccess = { response -> onSuccess(response) },
+            onError = { error -> onError(parseError(error)) }
+        )
+
+        request.setTag(tag)
+        request.setShouldCache(false)
+
+        request.setRetryPolicy(
+            DefaultRetryPolicy(
+                30_000,
+                0,
+                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+            )
+        )
+
+        queue.add(request)
+    }
+
     fun cancel(tag: Any) {
         queue.cancelAll(tag)
     }
