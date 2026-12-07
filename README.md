@@ -234,3 +234,34 @@ intended for offline inspection and does not repair inconsistencies.
 - [Requirements tracking](docs/requirements.md)
 - [Final verification checklist](docs/final-verification.md)
 - [Native utility documentation](native/README.md)
+
+## Screenshots
+
+### Android Application
+
+<table>
+    <tr>
+        <th>Sign In</th>
+        <th>Pet Feed</th>
+    </tr>
+    <tr>
+        <td><img src="docs/screenshots/login.png" width="260" alt="Sign-in screen"></td>
+        <td><img src="docs/screenshots/feed.png" width="260" alt="Pet feed"></td>
+    </tr>
+    <tr>
+        <th>Add Pet</th>
+        <th>Leaderboard</th>
+    </tr>
+    <tr>
+        <td><img src="docs/screenshots/add-pet.png" width="260" alt="Pet upload"></td>
+        <td><img src="docs/screenshots/leaderboard.png" width="260" alt="Leaderboard"></td>
+    </tr>
+</table>
+
+### Native C Integrity Checker
+
+The standalone C23/POSIX utility independently verifies
+database integrity, photograph storage, and application
+consistency.
+
+![Native C integrity checker](docs/screenshots/integrity-checker.png)
